@@ -13,80 +13,61 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    /* IMM palette: deep purple + magenta accents on cream */
-    --terracota: #6E4A8E;
-    --terracota-soft: #B391C9;
-    --terracota-deep: #4E2E73;
-    --magenta: #B43178;
-    --magenta-deep: #8E1E5C;
-    --crema: #FAF6F0;
-    --crema-warm: #F1EAF6;
-    --ink: #261B33;
-    --ink-soft: #4F4159;
-    --ink-mute: #847891;
-    --green: #2C5F4F;
-    --green-deep: #1F4639;
-    --green-soft: #3D7A66;
-    --whatsapp: #25D366;
-    --whatsapp-deep: #128C4A;
-    --line: #E5DDEC;
-    --shadow-soft: 0 1px 2px rgba(38,27,51,.05), 0 8px 24px rgba(38,27,51,.07);
-    --shadow-card: 0 1px 2px rgba(38,27,51,.06), 0 12px 32px rgba(38,27,51,.12);
-    --r-sm: 12px;
-    --r-md: 16px;
-    --r-lg: 22px;
+    --magenta: #C2185B;
+    --magenta-deep: #9C1349;
+    --magenta-light: #F8E4EE;
+    --gold: #F5C200;
+    --gold-deep: #D4A800;
+    --white: #ffffff;
+    --ink: #1A1A1A;
+    --ink-soft: #444444;
+    --ink-mute: #888888;
+    --green: #1E7E4A;
+    --line: #E8E8E8;
+    --shadow: 0 2px 8px rgba(0,0,0,.10), 0 8px 24px rgba(0,0,0,.08);
+    --shadow-card: 0 4px 16px rgba(194,24,91,.18);
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
     --r-pill: 999px;
   }
 
   *{ box-sizing: border-box; }
   html, body{ margin:0; padding:0; }
-  html{ background:var(--crema); }
+
+  /* Subtle IMM-style repeating pattern background */
+  html{
+    background: #f5f5f5;
+  }
+
   body{
-    font-family: "Nunito Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
     color: var(--ink);
-    background: var(--crema);
+    background: #f5f5f5;
     min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
-  h1,h2,h3{
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-    margin: 0;
-  }
-
+  h1,h2,h3{ font-weight: 800; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
   button{ font-family: inherit; cursor: pointer; }
   a{ color: inherit; }
 
-  /* ---- App shell (mobile-first, capped at 480 on larger screens) ---- */
+  /* ---- App shell ---- */
   .app{
     max-width: 480px;
     margin: 0 auto;
     min-height: 100dvh;
-    background: var(--crema);
+    background: #fff;
     position: relative;
     padding-top: env(safe-area-inset-top, 0);
-    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0));
     overflow: hidden;
-  }
-  /* Soft warm pattern in the top of every screen */
-  .app::before{
-    content:"";
-    position: absolute; inset: 0 0 auto 0;
-    height: 220px;
-    background:
-      radial-gradient(900px 220px at 80% -40%, rgba(110,74,142,.18), transparent 60%),
-      radial-gradient(600px 200px at 0% -20%, rgba(180,49,120,.10), transparent 60%);
-    pointer-events: none;
-    z-index: 0;
   }
 
   /* ---- Quick exit button ---- */
@@ -98,407 +79,388 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 10px 16px 10px 12px;
     min-height: 44px;
-    border: 1px solid rgba(38,27,51,.14);
+    border: none;
     border-radius: var(--r-pill);
-    background: rgba(255,255,255,.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--gold);
     color: var(--ink);
-    font-weight: 700;
-    font-size: 14px;
-    box-shadow: var(--shadow-soft);
-    transition: transform .12s ease, background .15s ease;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    box-shadow: 0 2px 12px rgba(245,194,0,.45);
+    transition: transform .12s ease, filter .15s ease;
   }
   .exit-btn:active{ transform: scale(.96); }
+  .exit-btn:hover{ filter: brightness(1.06); }
   .exit-btn .x-ic{
-    width: 22px; height: 22px;
+    width: 20px; height: 20px;
     display: grid; place-items: center;
     border-radius: 50%;
     background: var(--ink);
     color: #fff;
-    font-size: 13px; font-weight: 800;
+    font-size: 14px; font-weight: 900;
     line-height: 1;
   }
 
-  /* ---- Top bar (logo strip) ---- */
+  /* ---- Top bar ---- */
   .topbar{
-    position: relative; z-index: 1;
-    display: flex; align-items: center; gap: 10px;
-    padding: 18px 22px 0;
+    background: var(--magenta);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
   }
   .brand-mark{
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #6E4A8E, #4E2E73);
+    width: 48px; height: 48px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.15);
     display: grid; place-items: center;
-    color: #fff;
-    box-shadow: var(--shadow-soft);
     overflow: hidden;
+    flex: none;
   }
   .brand-mark img{ width: 100%; height: 100%; object-fit: cover; display: block; }
-  .brand-text{
-    line-height: 1.1;
-  }
+  .brand-text{ line-height: 1.15; }
   .brand-text .b1{
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--ink-mute); font-weight: 700;
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(255,255,255,.75); font-weight: 700;
   }
   .brand-text .b2{
-    font-family: "Fraunces", serif;
-    font-size: 15px; color: var(--ink); font-weight: 500;
+    font-size: 16px; color: #fff; font-weight: 800; letter-spacing: -.01em;
   }
 
-  /* ---- Common screen container ---- */
+  /* ---- Hero band ---- */
+  .hero-band{
+    background: var(--magenta);
+    padding: 0 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-band::after{
+    content:"";
+    position: absolute; right: -30px; bottom: -30px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    pointer-events: none;
+  }
+  .hero-band .eyebrow{
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    margin-bottom: 12px;
+  }
+  .hero-band h1{
+    font-size: 34px; line-height: 1.05;
+    color: #fff; font-weight: 900;
+  }
+  .hero-band p{
+    margin-top: 10px;
+    color: rgba(255,255,255,.85);
+    font-size: 14px; line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* ---- Screen container ---- */
   .screen{
-    position: relative; z-index: 1;
-    padding: 18px 22px 0;
-    animation: fadeUp .35s ease both;
+    animation: fadeUp .3s ease both;
   }
   @keyframes fadeUp{
-    from{ opacity: 0; transform: translateY(8px); }
+    from{ opacity: 0; transform: translateY(6px); }
     to{ opacity: 1; transform: none; }
   }
 
-  /* ---- HOME ---- */
-  .hero{
-    margin-top: 22px;
-  }
-  .hero .eyebrow{
-    display: inline-block;
-    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--terracota-deep); font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .hero h1{
-    font-size: 38px;
-    line-height: 1.05;
-    color: var(--ink);
-  }
-  .hero h1 em{
-    font-style: italic;
-    color: var(--terracota-deep);
-    font-weight: 400;
-  }
-  .hero p{
-    margin-top: 14px;
-    color: var(--ink-soft);
-    font-size: 16px;
-    line-height: 1.55;
-    max-width: 32ch;
-  }
-
+  /* ---- Cards ---- */
   .cards{
-    display: flex; flex-direction: column; gap: 14px;
-    margin-top: 26px;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 20px 16px 0;
   }
   .card{
     appearance: none;
     text-align: left;
     width: 100%;
     background: #fff;
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: var(--r-lg);
-    padding: 20px 22px;
-    min-height: 96px;
-    box-shadow: var(--shadow-soft);
+    padding: 18px 18px;
+    min-height: 88px;
     display: grid;
-    grid-template-columns: 44px 1fr 18px;
-    gap: 16px;
+    grid-template-columns: 48px 1fr 20px;
+    gap: 14px;
     align-items: center;
     color: var(--ink);
-    transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
+    transition: transform .12s ease, border-color .15s, box-shadow .15s;
   }
   .card:active{ transform: scale(.985); }
-  .card:hover{ box-shadow: var(--shadow-card); }
+  .card:hover{ border-color: var(--magenta); box-shadow: var(--shadow-card); }
   .card .ic{
-    width: 44px; height: 44px;
-    border-radius: 14px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
     display: grid; place-items: center;
-    background: var(--crema-warm);
-    color: var(--terracota-deep);
+    background: var(--magenta-light);
+    color: var(--magenta);
   }
   .card .ic svg{ width: 22px; height: 22px; }
   .card .body{ display: block; }
   .card .body .t{
     display: block;
-    font-family: "Fraunces", serif;
-    font-size: 19px; font-weight: 500;
-    line-height: 1.2;
+    font-size: 15px; font-weight: 800;
+    line-height: 1.25; color: var(--ink);
   }
   .card .body .s{
     display: block;
-    font-size: 13.5px; color: var(--ink-mute);
-    margin-top: 4px;
-    line-height: 1.4;
+    font-size: 12.5px; color: var(--ink-mute);
+    margin-top: 3px; line-height: 1.4; font-weight: 500;
   }
-  .card .arrow{
-    color: var(--ink-mute);
-    transition: transform .15s ease, color .15s ease;
-  }
-  .card:hover .arrow{ transform: translateX(3px); color: var(--ink); }
+  .card .arrow{ color: var(--ink-mute); transition: transform .15s, color .15s; }
+  .card:hover .arrow{ transform: translateX(3px); color: var(--magenta); }
 
-  /* Urgent variant — magenta from IMM activities header */
+  /* Urgent card */
   .card.urgent{
-    background: linear-gradient(180deg, #B43178 0%, #8E1E5C 100%);
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-deep) 100%);
     border-color: transparent;
     color: #fff;
-    box-shadow: 0 1px 2px rgba(142,30,92,.18), 0 14px 28px rgba(142,30,92,.30);
+    box-shadow: 0 4px 20px rgba(194,24,91,.35);
   }
-  .card.urgent .ic{
-    background: rgba(255,255,255,.18);
-    color: #fff;
-  }
-  .card.urgent .body .s{ color: rgba(255,255,255,.85); }
-  .card.urgent .arrow{ color: rgba(255,255,255,.9); }
+  .card.urgent .ic{ background: rgba(255,255,255,.2); color: #fff; }
+  .card.urgent .body .t{ color: #fff; }
+  .card.urgent .body .s{ color: rgba(255,255,255,.82); }
+  .card.urgent .arrow{ color: rgba(255,255,255,.8); }
   .card.urgent .pulse{
     width: 8px; height: 8px; border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 0 rgba(255,255,255,.55);
+    background: var(--gold);
+    box-shadow: 0 0 0 0 rgba(245,194,0,.6);
     animation: pulse 1.8s ease-out infinite;
-    display: inline-block;
-    margin-right: 8px;
-    vertical-align: middle;
+    display: inline-block; margin-right: 7px; vertical-align: middle;
   }
   @keyframes pulse{
-    0%{ box-shadow: 0 0 0 0 rgba(255,255,255,.55); }
-    70%{ box-shadow: 0 0 0 12px rgba(255,255,255,0); }
-    100%{ box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    0%{ box-shadow: 0 0 0 0 rgba(245,194,0,.6); }
+    70%{ box-shadow: 0 0 0 10px rgba(245,194,0,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(245,194,0,0); }
   }
 
   /* ---- Reassurance band ---- */
   .reassure{
-    margin-top: 28px;
-    background: var(--crema-warm);
-    border-radius: var(--r-md);
-    padding: 16px 18px;
-    display: flex; gap: 12px; align-items: flex-start;
+    margin: 16px 16px 0;
+    background: var(--magenta-light);
+    border-left: 4px solid var(--magenta);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    padding: 14px 16px;
+    display: flex; gap: 10px; align-items: flex-start;
   }
-  .reassure svg{ flex: none; color: var(--green); margin-top: 2px; }
-  .reassure p{
-    margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;
-  }
+  .reassure svg{ flex: none; color: var(--magenta); margin-top: 1px; }
+  .reassure p{ margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; font-weight: 500; }
 
   /* ---- Footer ---- */
   footer{
-    position: relative; z-index: 1;
-    margin-top: 36px;
-    padding: 22px 22px 8px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-mute);
-    font-size: 12.5px;
-    line-height: 1.6;
+    margin-top: 32px;
+    padding: 20px 20px 8px;
+    background: var(--magenta);
+    color: rgba(255,255,255,.8);
+    font-size: 12px;
+    line-height: 1.7;
     text-align: center;
+    font-weight: 600;
   }
-  footer .em{ color: var(--terracota-deep); font-weight: 700; }
+  footer .em{ color: var(--gold); font-weight: 800; }
   footer .row{ display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-  footer .dot{ width:3px; height:3px; border-radius:50%; background: var(--ink-mute); display:inline-block; }
+  footer .dot{ width:3px; height:3px; border-radius:50%; background: rgba(255,255,255,.5); display:inline-block; }
 
-  /* ---- Back / progress nav ---- */
+  /* ---- Back / nav row ---- */
   .nav-row{
     display: flex; align-items: center; justify-content: space-between;
-    margin-top: 6px;
+    padding: 14px 16px 0;
   }
   .back{
     appearance: none; border: 0; background: transparent;
-    color: var(--ink-soft); font-weight: 600; font-size: 14px;
+    color: var(--magenta); font-weight: 700; font-size: 13px;
     display: inline-flex; align-items: center; gap: 6px;
     padding: 8px 8px 8px 0;
     min-height: 44px;
-    margin-left: -4px;
+    text-transform: uppercase; letter-spacing: .06em;
+    font-family: inherit;
   }
-  .back:hover{ color: var(--ink); }
+  .back:hover{ color: var(--magenta-deep); }
 
-  .progress{
-    display: flex; gap: 6px;
-  }
+  .progress{ display: flex; gap: 5px; }
   .progress span{
-    height: 4px; width: 22px; border-radius: var(--r-pill);
+    height: 5px; width: 20px; border-radius: var(--r-pill);
     background: var(--line);
     transition: background .25s ease;
   }
-  .progress span.on{ background: var(--terracota); }
+  .progress span.on{ background: var(--magenta); }
+
+  /* ---- Section title (inner screens) ---- */
+  .section-head{
+    background: var(--magenta);
+    padding: 20px 20px 22px;
+    color: #fff;
+  }
+  .section-head h2{
+    font-size: 26px; line-height: 1.1; color: #fff; font-weight: 900;
+  }
+  .section-head h2 em{ font-style: normal; color: var(--gold); }
+  .section-head p{
+    margin-top: 8px; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.55; font-weight: 500;
+  }
 
   /* ---- Question screen ---- */
   .q-card{
-    margin-top: 26px;
+    margin: 16px;
     background: #fff;
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: var(--r-lg);
-    padding: 28px 24px 24px;
-    box-shadow: var(--shadow-soft);
+    padding: 24px 20px 20px;
+    box-shadow: var(--shadow);
   }
   .q-num{
-    font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--terracota-deep); font-weight: 700;
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--magenta); font-weight: 800;
+    background: var(--magenta-light);
+    display: inline-block; padding: 3px 10px; border-radius: var(--r-pill);
   }
   .q-text{
-    font-family: "Fraunces", serif;
-    font-size: 26px; line-height: 1.18;
-    color: var(--ink);
-    margin-top: 10px;
-    font-weight: 500;
-    text-wrap: pretty;
+    font-size: 22px; line-height: 1.2;
+    color: var(--ink); margin-top: 14px; font-weight: 800;
   }
-
   .q-actions{
-    margin-top: 22px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   }
   .yn{
     appearance: none;
-    min-height: 60px;
+    min-height: 56px;
     border-radius: var(--r-md);
-    border: 1.5px solid var(--line);
+    border: 2px solid var(--line);
     background: #fff;
     color: var(--ink);
-    font-weight: 700; font-size: 16px;
-    transition: transform .1s ease, border-color .15s, background .15s, color .15s;
+    font-family: inherit;
+    font-weight: 800; font-size: 15px;
+    text-transform: uppercase; letter-spacing: .04em;
+    transition: transform .1s, border-color .15s, background .15s, color .15s;
   }
-  .yn:hover{ border-color: var(--ink-soft); }
+  .yn:hover{ border-color: var(--magenta); }
   .yn:active{ transform: scale(.97); }
-  .yn.yes:hover{ background: var(--terracota); border-color: var(--terracota); color: #fff; }
+  .yn.yes:hover{ background: var(--magenta); border-color: var(--magenta); color: #fff; }
   .yn.no:hover{ background: var(--ink); border-color: var(--ink); color: #fff; }
 
   .q-help{
-    margin-top: 18px;
-    font-size: 13px; color: var(--ink-mute); text-align: center; line-height: 1.5;
+    margin-top: 14px; padding: 0 16px;
+    font-size: 12px; color: var(--ink-mute); text-align: center; line-height: 1.5; font-weight: 600;
   }
 
-  /* ---- Help screen / Result screen ---- */
-  .help-wrap{
-    margin-top: 22px;
-  }
-  .help-wrap h2{
-    font-size: 30px; line-height: 1.1; color: var(--ink);
-  }
-  .help-wrap h2 em{ font-style: italic; color: var(--terracota-deep); font-weight: 400; }
-  .help-wrap > p{
-    margin-top: 12px; color: var(--ink-soft); font-size: 16px; line-height: 1.55;
-  }
+  /* ---- Help/result wrap ---- */
+  .help-wrap{ padding: 0 16px; }
 
+  .result-hero{
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-deep) 100%);
+    border-radius: var(--r-lg);
+    padding: 22px 20px 20px;
+    position: relative; overflow: hidden;
+    color: #fff;
+  }
+  .result-hero::after{
+    content:"";
+    position: absolute; right:-30px; bottom:-30px;
+    width:140px; height:140px; border-radius:50%;
+    background: rgba(255,255,255,.08); pointer-events:none;
+  }
+  .result-hero .badge{
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800; font-size: 10px;
+    letter-spacing: .16em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: var(--r-pill);
+  }
+  .result-hero h2{
+    font-size: 24px; line-height: 1.1; margin-top: 12px; color: #fff;
+  }
+  .result-hero h2 em{ font-style: normal; color: var(--gold); }
+  .result-hero p{
+    margin-top: 10px; color: rgba(255,255,255,.88); font-size: 14px; line-height: 1.55; font-weight: 500;
+  }
+  .result-hero.calm{
+    background: linear-gradient(135deg, #1E7E4A 0%, #155A34 100%);
+  }
+  .result-hero.calm h2 em{ color: #7DFFC0; }
+  .result-hero.calm .badge{ background: #7DFFC0; color: #0A3320; }
+
+  /* ---- Buttons ---- */
   .actions{
-    display: flex; flex-direction: column; gap: 12px;
-    margin-top: 22px;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 16px;
   }
   .btn{
     appearance: none;
-    width: 100%;
-    min-height: 60px;
+    width: 100%; min-height: 58px;
     border-radius: var(--r-md);
     border: 0;
-    font-weight: 700; font-size: 16.5px;
-    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    font-family: inherit;
+    font-weight: 800; font-size: 15px;
+    text-transform: uppercase; letter-spacing: .05em;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     text-decoration: none;
-    box-shadow: var(--shadow-soft);
-    transition: transform .1s ease, filter .15s ease;
+    transition: transform .1s, filter .15s;
   }
   .btn:active{ transform: scale(.985); }
-  .btn:hover{ filter: brightness(1.04); }
+  .btn:hover{ filter: brightness(1.05); }
   .btn .lic{ display: inline-grid; place-items: center; }
-  .btn-wa{
-    background: var(--green);
-    color: #fff;
-  }
+  .btn-wa{ background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(30,126,74,.3); }
   .btn-call{
-    background: #fff;
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
+    background: var(--gold); color: var(--ink);
+    box-shadow: 0 4px 14px rgba(245,194,0,.35);
   }
-  .btn-call:hover{ background: var(--ink); color: #fff; }
+  .btn-call:hover{ background: var(--gold-deep); }
 
   .meta-row{
-    margin-top: 14px;
-    display: flex; gap: 8px; align-items: center; justify-content: center;
-    color: var(--ink-mute); font-size: 12.5px;
+    margin-top: 12px;
+    display: flex; gap: 6px; align-items: center; justify-content: center;
+    color: var(--ink-mute); font-size: 12px; font-weight: 600;
   }
 
-  /* ---- Resource list (informational) ---- */
+  /* ---- Resources ---- */
   .resources{
-    margin-top: 26px;
-    background: var(--crema-warm);
+    margin-top: 20px;
+    background: #f9f9f9;
     border-radius: var(--r-md);
-    padding: 18px 20px;
+    border: 2px solid var(--line);
+    padding: 16px 18px;
   }
   .resources h3{
-    font-family: "Fraunces", serif;
-    font-size: 17px; font-weight: 600; color: var(--ink);
+    font-size: 14px; font-weight: 800; color: var(--magenta);
+    text-transform: uppercase; letter-spacing: .08em;
     margin-bottom: 10px;
   }
   .resources ul{ list-style: none; padding: 0; margin: 0; }
   .resources li{
     padding: 10px 0;
-    border-top: 1px solid rgba(46,36,30,.08);
+    border-top: 1px solid var(--line);
     display: flex; align-items: flex-start; gap: 10px;
-    font-size: 14px; color: var(--ink-soft); line-height: 1.45;
+    font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; font-weight: 500;
   }
   .resources li:first-child{ border-top: 0; padding-top: 0; }
-  .resources li svg{ flex: none; color: var(--terracota-deep); margin-top: 2px; }
-  .resources li b{ color: var(--ink); font-weight: 700; }
+  .resources li svg{ flex: none; color: var(--magenta); margin-top: 2px; }
+  .resources li b{ color: var(--ink); font-weight: 800; }
 
-  /* ---- Result hero (after checklist) ---- */
-  .result-hero{
-    margin-top: 22px;
-    background: linear-gradient(180deg, #FFF 0%, var(--crema-warm) 100%);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 26px 22px 24px;
-    box-shadow: var(--shadow-soft);
-    position: relative; overflow: hidden;
-  }
-  .result-hero::after{
-    content:"";
-    position: absolute; right: -40px; bottom: -40px;
-    width: 160px; height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(224,120,86,.18), transparent 70%);
-    pointer-events: none;
-  }
-  .result-hero .badge{
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #fff;
-    border: 1px solid var(--line);
-    color: var(--terracota-deep);
-    font-weight: 700; font-size: 12px;
-    letter-spacing: .12em; text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: var(--r-pill);
-  }
-  .result-hero h2{
-    font-size: 30px; line-height: 1.12; margin-top: 14px;
-    color: var(--ink);
-  }
-  .result-hero h2 em{ font-style: italic; color: var(--terracota-deep); font-weight: 400; }
-  .result-hero p{
-    margin-top: 12px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.55;
-  }
-
-  /* "no signs" result */
-  .result-hero.calm h2 em{ color: var(--green); }
-  .result-hero.calm .badge{ color: var(--green); }
-
-  /* small viewports */
-  @media (max-width: 360px){
-    .hero h1{ font-size: 32px; }
-    .q-text{ font-size: 22px; }
-  }
-
-  /* Larger screens — show as a phone-ish column with warm bg */
+  /* Larger screens */
   @media (min-width: 540px){
-    html{
-      background:
-        radial-gradient(1200px 600px at 50% -10%, #EADBF2, transparent 60%),
-        #E2D2EC;
-    }
+    html{ background: #e0e0e0; }
     .app{
-      margin-top: 24px;
-      margin-bottom: 24px;
+      margin-top: 24px; margin-bottom: 24px;
       min-height: calc(100dvh - 48px);
-      border-radius: 28px;
-      box-shadow: 0 30px 80px rgba(38,27,51,.16);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.18);
     }
   }
 
-  /* Reduce motion */
+  @media (max-width: 360px){
+    .hero-band h1{ font-size: 28px; }
+    .q-text{ font-size: 19px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation: none !important; transition: none !important; }
   }
@@ -629,8 +591,8 @@ function TopBar(){
         <img src="assets/imm-logo.png" alt=""/>
       </div>
       <div className="brand-text">
-        <div className="b1">IMM Torreón</div>
-        <div className="b2">Estamos contigo</div>
+        <div className="b1">Instituto Municipal de la Mujer</div>
+        <div className="b2">IMM Torreón</div>
       </div>
     </div>
   );
@@ -641,13 +603,14 @@ function Footer(){
   return (
     <footer>
       <div className="row">
-        <span>IMM Torreón</span><span className="dot"/>
+        <span style={{fontWeight:800, color:'#fff'}}>IMM Torreón</span>
+        <span className="dot"/>
         <span>Atención confidencial y gratuita</span>
       </div>
-      <div className="row" style={{marginTop:6}}>
+      <div className="row" style={{marginTop:4}}>
         <span>Lun–Vie 8:00–16:00</span>
         <span className="dot"/>
-        <span>Fuera de horario emergencia: <span className="em">911</span></span>
+        <span>Emergencia fuera de horario: <span className="em">911</span></span>
       </div>
     </footer>
   );
@@ -659,9 +622,9 @@ function Home({ go }){
     <section className="screen" data-screen-label="01 Inicio">
       <TopBar/>
 
-      <div className="hero">
-        <span className="eyebrow">Línea de ayuda</span>
-        <h1>Estamos <em>aquí</em><br/>para ti.</h1>
+      <div className="hero-band">
+        <span className="eyebrow">Línea de ayuda confidencial</span>
+        <h1>Estamos aquí para ti.</h1>
         <p>Lo que pase aquí es entre tú y nosotras. Tómate el tiempo que necesites.</p>
       </div>
 
@@ -678,7 +641,7 @@ function Home({ go }){
         <button className="card" onClick={() => go("quiz")}>
           <span className="ic" aria-hidden="true"><Ic.Question/></span>
           <span className="body">
-            <span className="t">Quiero saber si lo que vivo es violencia</span>
+            <span className="t">¿Lo que vivo es violencia?</span>
             <span className="s">5 preguntas, en privado. Sin registrar nada.</span>
           </span>
           <span className="arrow"><Ic.Arrow/></span>
@@ -705,16 +668,18 @@ function Home({ go }){
 }
 
 /* ----------------- BACK / NAV ROW ----------------- */
-function NavRow({ onBack, step, total }){
+function NavRow({ onBack, step, total, light }){
   return (
-    <div className="nav-row">
-      <button className="back" onClick={onBack} aria-label="Volver">
+    <div className="nav-row" style={light ? {padding:'14px 16px 0'} : {}}>
+      <button className="back" onClick={onBack} aria-label="Volver"
+        style={light ? {color:'rgba(255,255,255,.9)'} : {}}>
         <Ic.Back width="18" height="18"/> Volver
       </button>
       {typeof step === "number" && (
         <div className="progress" aria-label={`Pregunta ${step} de ${total}`}>
           {Array.from({length: total}).map((_,i)=>(
-            <span key={i} className={i < step ? "on" : ""}/>
+            <span key={i} className={i < step ? "on" : ""}
+              style={light ? {background: i < step ? '#fff' : 'rgba(255,255,255,.3)'} : {}}/>
           ))}
         </div>
       )}
@@ -727,22 +692,23 @@ function HelpScreen({ back, fromQuiz }){
   return (
     <section className="screen" data-screen-label="02 Ayuda ahora">
       <NavRow onBack={back}/>
-      <div className="help-wrap">
-        {fromQuiz && (
+      {fromQuiz ? (
+        <div className="help-wrap" style={{marginTop:8}}>
           <div className="result-hero">
             <span className="badge">Acompañamiento</span>
             <h2>Lo que describes <em>es violencia</em>. No estás sola.</h2>
             <p>Conecta con nosotras ahora. Te escuchamos sin juzgar y te ayudamos a decidir el siguiente paso, a tu tiempo.</p>
           </div>
-        )}
-        {!fromQuiz && (
-          <>
-            <h2>Hablemos <em>ahora mismo</em>.</h2>
-            <p>Elige cómo prefieres comunicarte. Las dos opciones son confidenciales y gratuitas.</p>
-          </>
-        )}
+        </div>
+      ) : (
+        <div className="section-head">
+          <h2>Hablemos <em>ahora mismo</em>.</h2>
+          <p>Elige cómo prefieres comunicarte. Las dos opciones son confidenciales y gratuitas.</p>
+        </div>
+      )}
 
-        <div className="actions">
+      <div className="help-wrap">
+        <div className="actions" style={{marginTop: fromQuiz ? 16 : 20}}>
           <a className="btn btn-wa" href={WA_URL} target="_blank" rel="noopener noreferrer">
             <span className="lic"><Ic.Wa width="22" height="22"/></span>
             Hablar por WhatsApp
@@ -786,11 +752,13 @@ function ThirdParty({ back }){
   return (
     <section className="screen" data-screen-label="03 Acompañar a alguien">
       <NavRow onBack={back}/>
-      <div className="help-wrap">
+      <div className="section-head">
         <h2>Acompañar <em>sin ponerla en riesgo</em>.</h2>
-        <p>Si una persona cercana está pasando por una situación difícil, lo más valioso es estar y escuchar. Aquí algunas guías.</p>
+        <p>Lo más valioso es estar y escuchar. Aquí algunas guías para acercarte con cuidado.</p>
+      </div>
 
-        <div className="resources" style={{marginTop: 18}}>
+      <div className="help-wrap" style={{marginTop:16}}>
+        <div className="resources" style={{marginTop:0}}>
           <h3>Cómo acercarte</h3>
           <ul>
             <li><Ic.Heart width="16" height="16"/><span><b>Escucha sin juzgar.</b> No le pidas explicaciones ni le digas qué hacer.</span></li>
@@ -800,8 +768,8 @@ function ThirdParty({ back }){
           </ul>
         </div>
 
-        <h3 style={{fontFamily:'"Fraunces", serif', marginTop:24, fontWeight:600, fontSize:18}}>¿Quieres que la ayudemos juntas?</h3>
-        <p style={{marginTop:8, color:'var(--ink-soft)', fontSize:15, lineHeight:1.55}}>Podemos orientarte sobre cómo acompañarla, sin necesidad de dar su nombre.</p>
+        <p style={{marginTop:16, fontWeight:700, fontSize:14, color:'var(--ink)'}}>¿Quieres que la ayudemos juntas?</p>
+        <p style={{marginTop:4, color:'var(--ink-soft)', fontSize:13.5, lineHeight:1.55, fontWeight:500}}>Podemos orientarte sobre cómo acompañarla, sin necesidad de dar su nombre.</p>
 
         <div className="actions">
           <a className="btn btn-wa" href={WA_URL} target="_blank" rel="noopener noreferrer">
@@ -841,7 +809,9 @@ function Quiz({ back, finish }){
 
   return (
     <section className="screen" data-screen-label={`04 Pregunta ${i+1}`}>
-      <NavRow onBack={onBack} step={i+1} total={QUESTIONS.length}/>
+      <div className="section-head" style={{paddingBottom:16}}>
+        <NavRow onBack={onBack} step={i+1} total={QUESTIONS.length} light={true}/>
+      </div>
 
       <div className="q-card" key={i}>
         <div className="q-num">Pregunta {i+1} de {QUESTIONS.length}</div>
@@ -867,7 +837,7 @@ function ResultCalm({ back }){
   return (
     <section className="screen" data-screen-label="05 Resultado tranquilo">
       <NavRow onBack={back}/>
-      <div className="help-wrap">
+      <div className="help-wrap" style={{marginTop:8}}>
         <div className="result-hero calm">
           <span className="badge">Sin señales claras</span>
           <h2>Lo que describes <em>no muestra señales</em> de violencia ahora.</h2>
@@ -879,7 +849,7 @@ function ResultCalm({ back }){
             <span className="lic"><Ic.Wa width="22" height="22"/></span>
             Quiero platicar con alguien
           </a>
-          <button className="btn btn-call" onClick={back}>
+          <button className="btn btn-call" style={{border:'none'}} onClick={back}>
             Volver al inicio
           </button>
         </div>
